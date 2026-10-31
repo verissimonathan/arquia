@@ -5,6 +5,7 @@
 - Maquete 3D real: renderização orbital, portas vazadas, pisos, materiais e móveis GLB em metros.
 - Navegador: conferir planta de exemplo, adicionar cadeira, mover, tentar girar junto à parede (operação bloqueada), salvar, confirmar tour, caminhar e olhar por uma porta para o cômodo vizinho.
 - Suite unitária/integrada: geometria, revisões, validação de imagens e autenticação das rotas; ver resultado final de `npm test` no relatório de entrega.
+- Testes de navegador automatizados: 4/4 passaram em execução sequencial, cobrindo jornada e validação de materiais em desktop e perfil Android/Chrome. Não são medições de desempenho em hardware móvel real.
 - Supabase remoto: RLS de dois usuários, conflito de revisão; dados sintéticos revertidos em transação. Advisors de segurança sem avisos após o schema inicial.
 
 ## Verificações ainda dependentes do usuário/ambiente
