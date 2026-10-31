@@ -5,8 +5,8 @@ import {
   type Pose,
   type FurnitureInstance,
   type Issue,
-} from "./project";
-import { getCatalogItem } from "../features/editor/catalog";
+} from "./project.js";
+import { getCatalogItem } from "../features/editor/catalog.js";
 import polygonClipping from "polygon-clipping";
 export type SolidSegment = {
   center: [number, number, number];

@@ -50,6 +50,7 @@ As imagens são normalizadas no navegador para até 2400 px e 4 MB antes de pass
 ```sh
 npm test
 npm run typecheck
+npm run test:node-api # verifica a API compilada em Node ESM, sem loader TypeScript
 npm run build
 npm run test:e2e  # Chromium: instalar com npx playwright install chromium se necessário
 npm run assets  # regenera os GLBs originais; não é necessário para executar

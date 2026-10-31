@@ -1,4 +1,4 @@
-import type { FurnitureInstance } from "../../domain/project";
+import type { FurnitureInstance } from "../../domain/project.js";
 export type CatalogId = FurnitureInstance["catalogId"];
 export type CatalogItem = {
   id: CatalogId;

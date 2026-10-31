@@ -1,4 +1,4 @@
-import { buildApp } from "./app";
+import { buildApp } from "./app.js";
 type Environment = Record<string, string | undefined>;
 export function createHostedHandler(env: Environment) {
   const url = env.SUPABASE_URL,

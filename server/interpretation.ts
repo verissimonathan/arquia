@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { houseSchema, type Interpretation } from "../src/domain/project";
-import { validateHouse } from "../src/domain/geometry";
+import { houseSchema, type Interpretation } from "../src/domain/project.js";
+import { validateHouse } from "../src/domain/geometry.js";
 export const interpretationSchema = z.object({
   house: houseSchema.nullable(),
   issues: z.array(

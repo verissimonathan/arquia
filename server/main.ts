@@ -1,6 +1,6 @@
 import "dotenv/config";
-import { buildApp } from "./app";
-import { ChatGPTConnection } from "./chatgpt";
+import { buildApp } from "./app.js";
+import { ChatGPTConnection } from "./chatgpt.js";
 const url = process.env.SUPABASE_URL,
   key = process.env.SUPABASE_PUBLISHABLE_KEY;
 if (!url || !key)

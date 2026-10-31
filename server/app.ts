@@ -3,14 +3,14 @@ import multipart from "@fastify/multipart";
 import rateLimit from "@fastify/rate-limit";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { normalizeImage } from "./images";
+import { normalizeImage } from "./images.js";
 import {
   parseProject,
   type Interpretation,
   type MaterialRef,
-} from "../src/domain/project";
-import { readInterpretation } from "./interpretation";
-import type { ChatGPTConnection } from "./chatgpt";
+} from "../src/domain/project.js";
+import { readInterpretation } from "./interpretation.js";
+import type { ChatGPTConnection } from "./chatgpt.js";
 type Provider = (
   materials: { bytes: Buffer; kind: string; roomName: string }[],
   signal: AbortSignal,

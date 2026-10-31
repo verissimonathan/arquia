@@ -1,4 +1,4 @@
-import { createHostedHandler } from "../server/hosted";
+import { createHostedHandler } from "../server/hosted.js";
 const handle = createHostedHandler(process.env);
 export async function GET(request: Request) {
   return handle(request);

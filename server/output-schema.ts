@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { interpretationSchema } from "./interpretation";
+import { interpretationSchema } from "./interpretation.js";
 export function interpretationOutputSchema() {
   const schema = z.toJSONSchema(interpretationSchema, { target: "draft-7" });
   function visit(value: unknown) {
