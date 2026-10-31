@@ -34,7 +34,7 @@ if (compiled.status !== 0) process.exit(compiled.status ?? 1);
 process.env.SUPABASE_URL = "https://example.supabase.co";
 process.env.SUPABASE_PUBLISHABLE_KEY = "public-test";
 const { default: handler } = await import(
-  pathToFileURL(resolve(".superpowers/api-runtime/api/[...path].js")).href
+  pathToFileURL(resolve(".superpowers/api-runtime/api/index.js")).href
 );
 const server = createServer((req, res) => {
   void handler(req, res);
