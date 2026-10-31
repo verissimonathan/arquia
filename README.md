@@ -39,6 +39,8 @@ O fluxo usa PKCE, state/nonce por tentativa, validação OIDC por assinatura, au
 
 ## Vercel e GitHub
 
+Site: https://arquia-two.vercel.app · Repositório privado: https://github.com/verissimonathan/arquia. A branch `main` está conectada ao projeto `arquia` da Vercel.
+
 A publicação usa o preset Vite, os assets de `dist/` e a função `api/[...path].ts`, que adapta o backend Fastify ao runtime Node da Vercel. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` nas variáveis do projeto. `APP_ORIGIN` pode fixar o domínio público; os domínios de produção e deployment da Vercel também são aceitos como origens.
 
 As imagens são normalizadas no navegador para até 2400 px e 4 MB antes de passar pela função; o servidor continua validando e removendo metadados. O OAuth com armazenamento local de tokens fica exclusivo do executável local. A versão hospedada permite editor, tour, login e projetos/imagens privados, mas informa que a interpretação pelo plano ChatGPT ainda precisa de integração remota habilitada.
