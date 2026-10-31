@@ -51,9 +51,9 @@ export function ReviewPage({
           </div>
           <h2>Seus materiais estão salvos.</h2>
           <p>
-            Conecte seu ChatGPT e escolha um modelo para interpretar a planta.
-            As imagens só serão enviadas para análise quando você clicar em
-            interpretar.
+            {canInterpret
+              ? "Conecte seu ChatGPT e escolha um modelo para interpretar a planta. As imagens só serão enviadas para análise quando você clicar em interpretar."
+              : "Seus materiais estão guardados. A leitura pelo plano ChatGPT está disponível na versão local; a integração com o site hospedado ainda precisa ser habilitada. Você já pode explorar, decorar e salvar a casa de exemplo."}
           </p>
           <div className="saved-materials">
             {project.materials.map((m) => (

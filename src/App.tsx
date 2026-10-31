@@ -38,6 +38,7 @@ import {
 } from "./features/projects/project-api";
 import { createSaveQueue } from "./features/projects/save-queue";
 import { createProjectScope } from "./features/projects/project-scope";
+import { prepareUploadFile } from "./features/intake/prepare-upload";
 type Page = "home" | "upload" | "review" | "editor" | "tour" | "projects";
 export default function App() {
   const [page, setPage] = useState<Page>("home");
@@ -283,9 +284,9 @@ export default function App() {
       ];
       for (const material of all) {
         const body = new FormData();
-        body.append("file", material.file);
         body.append("kind", material.kind);
         body.append("roomName", material.roomName);
+        body.append("file", await prepareUploadFile(material.file));
         const data = await apiFetch(`/projects/${p.id}/materials`, {
           method: "POST",
           body,

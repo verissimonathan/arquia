@@ -37,6 +37,12 @@ Os tokens nunca vão para o navegador ou o Supabase. O registro local usa cripto
 
 O fluxo usa PKCE, state/nonce por tentativa, validação OIDC por assinatura, audiência e emissor, e renovação serial dos tokens. Inferência usa apenas `https://api.openai.com/v1/responses`, com `store:false`, `stream:true` e espera por `response.completed`. Não usa credenciais do Codex nem endpoints internos do ChatGPT.
 
+## Vercel e GitHub
+
+A publicação usa o preset Vite, os assets de `dist/` e a função `api/[...path].ts`, que adapta o backend Fastify ao runtime Node da Vercel. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` nas variáveis do projeto. `APP_ORIGIN` pode fixar o domínio público; os domínios de produção e deployment da Vercel também são aceitos como origens.
+
+As imagens são normalizadas no navegador para até 2400 px e 4 MB antes de passar pela função; o servidor continua validando e removendo metadados. O OAuth com armazenamento local de tokens fica exclusivo do executável local. A versão hospedada permite editor, tour, login e projetos/imagens privados, mas informa que a interpretação pelo plano ChatGPT ainda precisa de integração remota habilitada.
+
 **Limite de validação:** nenhuma conta ChatGPT foi conectada automaticamente e nenhuma planta real foi processada nesta implementação. O login, a disponibilidade do modelo e a leitura real precisam ser validados pelo usuário com sua própria autorização. A experiência 3D foi testada com a casa de referência. OAuth de aplicativos comerciais/remotos tem condições de acesso diferentes: ver `docs/openai-integration.md`.
 
 ## Verificação

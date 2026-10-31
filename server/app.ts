@@ -19,6 +19,7 @@ export type ServerConfig = {
   url: string;
   key: string;
   origin?: string;
+  origins?: string[];
   provider?: Provider;
   chatgpt?: ChatGPTConnection;
 };
@@ -37,6 +38,7 @@ export async function buildApp(config: ServerConfig) {
       ![
         config.origin ?? "http://localhost:5173",
         "http://127.0.0.1:5173",
+        ...(config.origins ?? []),
       ].includes(origin)
     )
       return reply.code(403).send({ error: "Origem não autorizada." });
