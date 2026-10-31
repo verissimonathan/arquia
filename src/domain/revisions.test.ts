@@ -2,7 +2,15 @@ import { it, expect } from "vitest";
 import { referenceProject } from "./reference";
 import { sameProjectContent } from "./project";
 import { validateHouse } from "./geometry";
-it('changedInterpretationInputsRequireNewRevision',()=>{const p=referenceProject();expect(sameProjectContent(p,{...p,interpretationInputs:{model:'selected-model',ceilingHeight:2.8}})).toBe(false)});
+it("changedInterpretationInputsRequireNewRevision", () => {
+  const p = referenceProject();
+  expect(
+    sameProjectContent(p, {
+      ...p,
+      interpretationInputs: { model: "selected-model", ceilingHeight: 2.8 },
+    }),
+  ).toBe(false);
+});
 it("savingWithoutEditsDoesNotInvalidateTour", () => {
   const p = referenceProject();
   expect(

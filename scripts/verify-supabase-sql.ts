@@ -1,5 +1,6 @@
-import {referenceProject} from '../src/domain/reference';
-const p=referenceProject(),fixture=JSON.stringify(p).replaceAll("'","''");
+import { referenceProject } from "../src/domain/reference";
+const p = referenceProject(),
+  fixture = JSON.stringify(p).replaceAll("'", "''");
 console.log(`begin;
 select set_config('arquia.test_a',gen_random_uuid()::text,true),set_config('arquia.test_b',gen_random_uuid()::text,true),set_config('arquia.project','${p.id}',true);
 insert into auth.users(id,email) values(current_setting('arquia.test_a')::uuid,'arquia-verification-a@example.invalid'),(current_setting('arquia.test_b')::uuid,'arquia-verification-b@example.invalid');

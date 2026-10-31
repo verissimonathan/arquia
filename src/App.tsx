@@ -37,6 +37,7 @@ import {
   apiFetch,
 } from "./features/projects/project-api";
 import { createSaveQueue } from "./features/projects/save-queue";
+import { createProjectScope } from "./features/projects/project-scope";
 type Page = "home" | "upload" | "review" | "editor" | "tour" | "projects";
 export default function App() {
   const [page, setPage] = useState<Page>("home");
@@ -55,6 +56,8 @@ export default function App() {
   const [canInterpret, setCanInterpret] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const knownRemote = useRef(false);
+  const scope = useRef(createProjectScope(project.id));
+  const activeSaves = useRef(0);
   const lastSaved = useRef<Project | null>(null);
   const editVersion = useRef(0);
   const queue = useRef<ReturnType<typeof createSaveQueue> | null>(null);
@@ -114,6 +117,9 @@ export default function App() {
     remote = false,
     snapshot: TourSnapshot | null = null,
   ) {
+    scope.current.reset(p.id);
+    activeSaves.current = 0;
+    setSaving(false);
     knownRemote.current = remote;
     lastSaved.current = remote ? structuredClone(p) : null;
     queue.current = null;
@@ -137,16 +143,18 @@ export default function App() {
     setSaveStatus("Alterações não salvas");
   }
   async function persist(p: Project = latest.current): Promise<Project> {
+    const ticket = scope.current.capture();
     if (lastSaved.current && sameProjectContent(p, lastSaved.current))
       return lastSaved.current;
-    if (!queue.current)
+    if (!queue.current) {
+      let remote = knownRemote.current;
+      const ownerId = userRef.current?.id ?? null;
       queue.current = createSaveQueue(async (draft, expected) => {
-        if (userRef.current) {
-          const result = await saveRemoteProject(
-            draft,
-            knownRemote.current ? expected : -1,
-          );
-          knownRemote.current = true;
+        if ((userRef.current?.id ?? null) !== ownerId)
+          throw new Error("A conta mudou. Reabra seu projeto para continuar.");
+        if (ownerId) {
+          const result = await saveRemoteProject(draft, remote ? expected : -1);
+          remote = true;
           return result;
         }
         if (!draft.isDemo) throw new Error("Entre na sua conta para salvar.");
@@ -154,37 +162,47 @@ export default function App() {
         localStorage.setItem("arquia-demo-project", JSON.stringify(result));
         return result;
       });
+    }
+    const activeQueue = queue.current;
     const version = editVersion.current;
+    activeSaves.current++;
     setSaving(true);
     setSaveStatus("Salvando…");
     try {
-      const saved = await queue.current.save(p);
-      lastSaved.current = structuredClone(saved);
-      if (latest.current.id === saved.id) {
-        setProject((current) => ({
-          ...current,
-          revision: saved.revision,
-          updatedAt: saved.updatedAt,
-        }));
-        if (version === editVersion.current) {
-          setDirty(false);
-          setSaveStatus(
-            userRef.current
-              ? "Salvo na sua conta"
-              : "Exemplo salvo neste navegador",
-          );
-        }
-      }
+      const { value: saved } = await scope.current.run(
+        () => activeQueue.save(p),
+        (saved) => {
+          lastSaved.current = structuredClone(saved);
+          knownRemote.current = !!userRef.current;
+          setProject((current) => ({
+            ...current,
+            revision: saved.revision,
+            updatedAt: saved.updatedAt,
+          }));
+          if (version === editVersion.current) {
+            setDirty(false);
+            setSaveStatus(
+              userRef.current
+                ? "Salvo na sua conta"
+                : "Exemplo salvo neste navegador",
+            );
+          }
+        },
+      );
       return saved;
     } catch (e) {
-      setSaveStatus(
-        e instanceof Error && e.message.includes("CONFLICT")
-          ? "Conflito de versão"
-          : "Erro ao salvar",
-      );
+      if (scope.current.isCurrent(ticket))
+        setSaveStatus(
+          e instanceof Error && e.message.includes("CONFLICT")
+            ? "Conflito de versão"
+            : "Erro ao salvar",
+        );
       throw e;
     } finally {
-      setSaving(false);
+      if (scope.current.isCurrent(ticket)) {
+        activeSaves.current--;
+        setSaving(activeSaves.current > 0);
+      }
     }
   }
   useEffect(() => {
@@ -196,6 +214,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, [project.furniture, dirty, page]);
   async function demo(continueSaved = false) {
+    if (busy || saving) return;
     if (dirty) {
       try {
         await persist();
@@ -353,20 +372,30 @@ export default function App() {
     }
   }
   async function interpret(model: string, ceilingHeight: number) {
+    const ticket = scope.current.capture();
     setBusy(true);
     try {
-      const saved=await persist({...project,interpretationInputs:{model,ceilingHeight}});
-      const result = await apiFetch(`/projects/${saved.id}/interpret`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model, ceilingHeight }),
+      const saved = await persist({
+        ...project,
+        interpretationInputs: { model, ceilingHeight },
       });
-      setInterpretation(result.interpretation);
-      notify("Leitura concluída. Confira as medidas.");
+      await scope.current.run(
+        () =>
+          apiFetch(`/projects/${saved.id}/interpret`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model, ceilingHeight }),
+          }),
+        (result) => {
+          if (lastSaved.current?.revision !== saved.revision) return;
+          setInterpretation(result.interpretation);
+          notify("Leitura concluída. Confira as medidas.");
+        },
+      );
     } catch (e) {
-      notify((e as Error).message);
+      if (scope.current.isCurrent(ticket)) notify((e as Error).message);
     } finally {
-      setBusy(false);
+      if (scope.current.isCurrent(ticket)) setBusy(false);
     }
   }
   async function logout() {
@@ -583,6 +612,7 @@ export default function App() {
             setAuth(false);
             queue.current = null;
             lastSaved.current = null;
+            scope.current.reset(project.id);
             notify("Você entrou. Seus projetos podem ser salvos na sua conta.");
           }}
         />

@@ -7,6 +7,7 @@ import {
   type Issue,
 } from "./project";
 import { getCatalogItem } from "../features/editor/catalog";
+import polygonClipping from "polygon-clipping";
 export type SolidSegment = {
   center: [number, number, number];
   size: [number, number, number];
@@ -168,27 +169,18 @@ export function validateHouse(house: House): Issue[] {
     for (let j = i + 1; j < house.rooms.length; j++) {
       const a = house.rooms[i],
         b = house.rooms[j];
-      const samples = [a, b].map(
-        (r) =>
-          [
-            r.polygon.reduce((s, p) => s + p[0], 0) / r.polygon.length,
-            r.polygon.reduce((s, p) => s + p[1], 0) / r.polygon.length,
-          ] as Vec2,
+      const intersection = polygonClipping.intersection(
+        [a.polygon],
+        [b.polygon],
       );
-      let conflict = samples.some(
-        (p) => pointInPolygon(p, a.polygon) && pointInPolygon(p, b.polygon),
+      const area = intersection.reduce(
+        (total, poly) =>
+          total +
+          polygonArea(poly[0]) -
+          poly.slice(1).reduce((holes, ring) => holes + polygonArea(ring), 0),
+        0,
       );
-      for (let x = 0; x < a.polygon.length; x++)
-        for (let y = 0; y < b.polygon.length; y++)
-          if (
-            crossing(
-              a.polygon[x],
-              a.polygon[(x + 1) % a.polygon.length],
-              b.polygon[y],
-              b.polygon[(y + 1) % b.polygon.length],
-            )
-          )
-            conflict = true;
+      const conflict = area > EPS;
       if (conflict)
         issues.push({
           path: a.id,

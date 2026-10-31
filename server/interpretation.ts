@@ -10,6 +10,10 @@ export const interpretationSchema = z.object({
 });
 export function readInterpretation(value: unknown): Interpretation {
   const result = interpretationSchema.parse(value);
-  if (result.house) result.issues.push(...validateHouse(result.house));
+  if (result.house) {
+    const issues = validateHouse(result.house);
+    result.issues.push(...issues);
+    if (issues.length) result.house = null;
+  }
   return result;
 }

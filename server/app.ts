@@ -204,9 +204,19 @@ export async function buildApp(config: ServerConfig) {
             "A conexão OpenAI ainda não foi configurada. Os materiais continuam salvos.",
         });
       if (p.house) throw new Error("A planta já foi confirmada.");
-      const {model,ceilingHeight}=z.object({model:z.string().min(1),ceilingHeight:z.number().min(2).max(6)}).parse(req.body??{});
-      if(config.chatgpt&&!(await config.chatgpt.status(userId)).connected)throw new Error('Conecte seu ChatGPT antes de interpretar.');
-      if(p.interpretationInputs?.model!==model||p.interpretationInputs?.ceilingHeight!==ceilingHeight)throw new Error('Salve as opções da interpretação antes de continuar.');
+      const { model, ceilingHeight } = z
+        .object({
+          model: z.string().min(1),
+          ceilingHeight: z.number().min(2).max(6),
+        })
+        .parse(req.body ?? {});
+      if (config.chatgpt && !(await config.chatgpt.status(userId)).connected)
+        throw new Error("Conecte seu ChatGPT antes de interpretar.");
+      if (
+        p.interpretationInputs?.model !== model ||
+        p.interpretationInputs?.ceilingHeight !== ceilingHeight
+      )
+        throw new Error("Salve as opções da interpretação antes de continuar.");
       if (
         !p.materials.some((m) => m.kind === "plan") ||
         !p.materials.some((m) => m.kind === "photo")

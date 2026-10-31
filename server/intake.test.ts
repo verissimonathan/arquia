@@ -2,6 +2,14 @@ import { it, expect } from "vitest";
 import sharp from "sharp";
 import { normalizeImage } from "./images";
 import { readInterpretation } from "./interpretation";
+import { referenceProject } from "../src/domain/reference";
+it("missingWallReferenceIsRejectedBeforeRenderingReview", () => {
+  const h = referenceProject().house!;
+  h.openings[0].wallId = "does-not-exist";
+  const result = readInterpretation({ house: h, issues: [], notes: [] });
+  expect(result.house).toBeNull();
+  expect(result.issues.some((i) => i.code === "opening")).toBe(true);
+});
 it("spoofedImageIsRejected", async () => {
   await expect(normalizeImage(Buffer.from("not a png"))).rejects.toThrow();
 });

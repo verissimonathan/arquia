@@ -80,7 +80,9 @@ export const projectSchema = z.object({
   materials: z.array(materialSchema).max(13),
   furniture: z.array(furnitureSchema).max(200),
   latestTourId: z.string().nullable(),
-  interpretationInputs:z.object({model:z.string().min(1),ceilingHeight:finite.min(2).max(6)}).optional(),
+  interpretationInputs: z
+    .object({ model: z.string().min(1), ceilingHeight: finite.min(2).max(6) })
+    .optional(),
   isDemo: z.boolean(),
   updatedAt: z.string(),
 });
@@ -113,7 +115,15 @@ export function sameProjectContent(a: Project, b: Project): boolean {
       a.isDemo,
       a.interpretationInputs,
     ]) ===
-    JSON.stringify([b.id, b.name, b.house, b.furniture, b.materials, b.isDemo,b.interpretationInputs])
+    JSON.stringify([
+      b.id,
+      b.name,
+      b.house,
+      b.furniture,
+      b.materials,
+      b.isDemo,
+      b.interpretationInputs,
+    ])
   );
 }
 export function parseMeters(value: string): number {

@@ -1,5 +1,56 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;550;600;650;700;750&display=swap");
-.context-overlay{z-index:6}.conflict-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.chatgpt-connect{width:100%;padding:20px;background:#f3f6ec;border:1px solid #e0e7d6;border-radius:9px;text-align:left}.chatgpt-connect .selected-title{font-size:12px}.chatgpt-connect p{font-size:11px;margin:12px 0;overflow-wrap:anywhere}.chatgpt-connect label{display:flex;flex-direction:column;font-size:10px;gap:9px;color:#839276}.chatgpt-connect select{max-width:100%;width:100%;padding:11px;background:#fffef7;border:1px solid #dce5cf;border-radius:6px;color:#57704b;font-size:11px}.chatgpt-connect small{display:block;font-size:8px;line-height:1.8;color:#97a489;margin-top:15px}.review-empty>.measurement{width:100%}
+.context-overlay {
+  z-index: 6;
+}
+.conflict-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.chatgpt-connect {
+  width: 100%;
+  padding: 20px;
+  background: #f3f6ec;
+  border: 1px solid #e0e7d6;
+  border-radius: 9px;
+  text-align: left;
+}
+.chatgpt-connect .selected-title {
+  font-size: 12px;
+}
+.chatgpt-connect p {
+  font-size: 11px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.chatgpt-connect label {
+  display: flex;
+  flex-direction: column;
+  font-size: 10px;
+  gap: 9px;
+  color: #839276;
+}
+.chatgpt-connect select {
+  max-width: 100%;
+  width: 100%;
+  padding: 11px;
+  background: #fffef7;
+  border: 1px solid #dce5cf;
+  border-radius: 6px;
+  color: #57704b;
+  font-size: 11px;
+}
+.chatgpt-connect small {
+  display: block;
+  font-size: 8px;
+  line-height: 1.8;
+  color: #97a489;
+  margin-top: 15px;
+}
+.review-empty > .measurement {
+  width: 100%;
+}
 :root {
   font-family: "DM Sans", "Segoe UI", sans-serif;
   color: #2e4337;

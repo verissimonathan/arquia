@@ -7,6 +7,44 @@ import {
   findSafeSpawn,
 } from "./geometry";
 import { referenceProject } from "./reference";
+it("collinearOverlappingRoomsAreRejected", () => {
+  const h = referenceProject().house!;
+  h.rooms = [
+    {
+      id: "a",
+      name: "A",
+      polygon: [
+        [0, 0],
+        [4, 0],
+        [4, 4],
+        [0, 4],
+      ],
+      floor: "wood",
+    },
+    {
+      id: "b",
+      name: "B",
+      polygon: [
+        [3.5, 0],
+        [7.5, 0],
+        [7.5, 4],
+        [3.5, 4],
+      ],
+      floor: "wood",
+    },
+  ];
+  h.walls = h.rooms.flatMap((r) =>
+    r.polygon.map((p, i) => ({
+      id: r.id + i,
+      a: p,
+      b: r.polygon[(i + 1) % 4],
+      thickness: 0.1,
+      height: 2.7,
+    })),
+  );
+  h.openings = [];
+  expect(validateHouse(h).some((i) => i.code === "overlap")).toBe(true);
+});
 it("wallSegmentsRespectDoorOpening", () => {
   const h = referenceProject().house!;
   h.walls = [

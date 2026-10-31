@@ -1,6 +1,13 @@
-import { Suspense, useMemo, useEffect, useState, Component, type ReactNode } from "react";
+import {
+  Suspense,
+  useMemo,
+  useEffect,
+  useState,
+  Component,
+  type ReactNode,
+} from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import {PCFShadowMap} from 'three';
+import { PCFShadowMap } from "three";
 import { OrbitControls, Html, Grid } from "@react-three/drei";
 import type { House, FurnitureInstance, Pose } from "../domain/project";
 import { HouseGeometry } from "./HouseGeometry";
@@ -35,7 +42,19 @@ class SceneBoundary extends Component<
     );
   }
 }
-function ContextWatch({onLost}:{onLost:()=>void}){const {gl}=useThree();useEffect(()=>{const el=gl.domElement;const lost=(event:Event)=>{event.preventDefault();onLost()};el.addEventListener('webglcontextlost',lost);return()=>el.removeEventListener('webglcontextlost',lost)},[gl,onLost]);return null}
+function ContextWatch({ onLost }: { onLost: () => void }) {
+  const { gl } = useThree();
+  useEffect(() => {
+    const el = gl.domElement;
+    const lost = (event: Event) => {
+      event.preventDefault();
+      onLost();
+    };
+    el.addEventListener("webglcontextlost", lost);
+    return () => el.removeEventListener("webglcontextlost", lost);
+  }, [gl, onLost]);
+  return null;
+}
 export function HouseScene({
   house,
   items,
@@ -57,8 +76,8 @@ export function HouseScene({
   onPose?: (p: Pose) => void;
   quality?: "high" | "low";
 }) {
-  const [lost,setLost]=useState(false);
-  const [generation,setGeneration]=useState(0);
+  const [lost, setLost] = useState(false);
+  const [generation, setGeneration] = useState(0);
   const b = useMemo(
     () => bounds(house.rooms.flatMap((r) => r.polygon)),
     [house],
@@ -70,10 +89,25 @@ export function HouseScene({
   ];
   return (
     <SceneBoundary>
-      {lost&&<div className="scene-error context-overlay" role="alert"><h3>A cena 3D foi interrompida.</h3><p>Seu projeto continua salvo. Reabra a visualização para continuar.</p><button onClick={()=>{setGeneration(v=>v+1);setLost(false)}}>Reabrir visualização</button></div>}
+      {lost && (
+        <div className="scene-error context-overlay" role="alert">
+          <h3>A cena 3D foi interrompida.</h3>
+          <p>
+            Seu projeto continua salvo. Reabra a visualização para continuar.
+          </p>
+          <button
+            onClick={() => {
+              setGeneration((v) => v + 1);
+              setLost(false);
+            }}
+          >
+            Reabrir visualização
+          </button>
+        </div>
+      )}
       <Canvas
-        key={mode+generation}
-        shadows={quality === "high" ? {type:PCFShadowMap} : false}
+        key={mode + generation}
+        shadows={quality === "high" ? { type: PCFShadowMap } : false}
         dpr={[1, quality === "high" ? 1.7 : 1]}
         camera={{
           position:
@@ -86,7 +120,7 @@ export function HouseScene({
         }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
-          gl.domElement.setAttribute('role','img');
+          gl.domElement.setAttribute("role", "img");
           gl.domElement.setAttribute(
             "aria-label",
             mode === "tour"
@@ -96,7 +130,7 @@ export function HouseScene({
           gl.domElement.style.touchAction = "none";
         }}
       >
-        <ContextWatch onLost={()=>setLost(true)}/>
+        <ContextWatch onLost={() => setLost(true)} />
         <color
           attach="background"
           args={[mode === "tour" ? "#dce6d8" : "#e8eade"]}

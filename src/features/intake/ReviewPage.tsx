@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ArrowRight, ArrowLeft, Check, Info, RefreshCw } from "lucide-react";
 import type { Project, House, Interpretation } from "../../domain/project";
-import { validateHouse, polygonArea, bounds } from "../../domain/geometry";
+import { polygonArea, bounds } from "../../domain/geometry";
+import { reviewIssues } from "./review";
 import { ChatGPTConnect } from "../auth/ChatGPTConnect";
 export function ReviewPage({
   project,
@@ -26,7 +27,7 @@ export function ReviewPage({
   const [checked, setChecked] = useState(false);
   const [model, setModel] = useState("");
   const [measuredCeiling, setMeasuredCeiling] = useState("");
-  const issues = house ? [...validateHouse(house),...(interpretation?.issues??[]).filter(i=>!['schema','wall','opening','polygon','boundary','overlap'].includes(i.code))] : [];
+  const issues = house ? reviewIssues(house, interpretation?.issues ?? []) : [];
   const b = house ? bounds(house.rooms.flatMap((r) => r.polygon)) : null;
   return (
     <section className="intake-page review-page">
