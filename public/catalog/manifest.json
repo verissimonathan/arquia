@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sofa",
+    "name": "Sofá Horizonte",
+    "category": "Sala",
+    "dimensions": [
+      2.2,
+      0.85,
+      0.9
+    ],
+    "color": "#a5ad93",
+    "symbol": "sofa",
+    "modelUrl": "/catalog/models/sofa.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "armchair",
+    "name": "Poltrona Nuvem",
+    "category": "Sala",
+    "dimensions": [
+      0.85,
+      0.85,
+      0.85
+    ],
+    "color": "#c5ac93",
+    "symbol": "armchair",
+    "modelUrl": "/catalog/models/armchair.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "table",
+    "name": "Mesa de centro",
+    "category": "Sala",
+    "dimensions": [
+      1.05,
+      0.4,
+      0.6
+    ],
+    "color": "#b2885d",
+    "symbol": "table",
+    "modelUrl": "/catalog/models/table.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "chair",
+    "name": "Cadeira Aura",
+    "category": "Sala",
+    "dimensions": [
+      0.48,
+      0.85,
+      0.52
+    ],
+    "color": "#b99975",
+    "symbol": "chair",
+    "modelUrl": "/catalog/models/chair.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "bed",
+    "name": "Cama Serena",
+    "category": "Quarto",
+    "dimensions": [
+      1.6,
+      0.95,
+      2.1
+    ],
+    "color": "#ded2bc",
+    "symbol": "bed",
+    "modelUrl": "/catalog/models/bed.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "plant",
+    "name": "Ficus de piso",
+    "category": "Decoração",
+    "dimensions": [
+      0.6,
+      1.55,
+      0.6
+    ],
+    "color": "#5d7957",
+    "symbol": "plant",
+    "modelUrl": "/catalog/models/plant.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "lamp",
+    "name": "Luminária Arco",
+    "category": "Decoração",
+    "dimensions": [
+      0.5,
+      1.6,
+      0.5
+    ],
+    "color": "#dcccae",
+    "symbol": "lamp",
+    "modelUrl": "/catalog/models/lamp.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  },
+  {
+    "id": "counter",
+    "name": "Bancada Freijó",
+    "category": "Cozinha",
+    "dimensions": [
+      2.4,
+      0.9,
+      0.6
+    ],
+    "color": "#a9b19b",
+    "symbol": "counter",
+    "modelUrl": "/catalog/models/counter.glb",
+    "version": "1",
+    "license": "Original Arquia — CC0-1.0"
+  }
+]

@@ -1,1 +1,11 @@
 .superpowers/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log

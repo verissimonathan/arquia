@@ -1,0 +1,15 @@
+import { z } from "zod";
+import { houseSchema, type Interpretation } from "../src/domain/project";
+import { validateHouse } from "../src/domain/geometry";
+export const interpretationSchema = z.object({
+  house: houseSchema.nullable(),
+  issues: z.array(
+    z.object({ path: z.string(), code: z.string(), message: z.string() }),
+  ),
+  notes: z.array(z.string()),
+});
+export function readInterpretation(value: unknown): Interpretation {
+  const result = interpretationSchema.parse(value);
+  if (result.house) result.issues.push(...validateHouse(result.house));
+  return result;
+}
