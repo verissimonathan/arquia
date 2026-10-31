@@ -12,7 +12,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "test:node-api": "node scripts/verify-node-api.mjs",
+    "test:node-api": "node --no-experimental-require-module scripts/verify-node-api.mjs",
     "test:e2e": "playwright test",
     "assets": "tsx scripts/generate-assets.ts"
   },
