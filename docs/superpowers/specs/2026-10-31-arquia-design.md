@@ -1,6 +1,6 @@
 # Arquia — da planta à casa navegável
 
-Data: 31/10/2026. Status: proposta para aprovação; não autoriza implementação.
+Data: 31/10/2026. Status: aprovado pelo usuário; implementação depende da revisão do plano e escolha da forma de execução.
 
 ## Intenção
 
