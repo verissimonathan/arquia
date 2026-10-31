@@ -82,6 +82,12 @@ create policy jobs_update on public.interpretation_jobs for update to authentica
 grant select,insert,update on public.interpretation_jobs to authenticated;revoke all on public.interpretation_jobs from anon;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('house-materials','house-materials',false,15728640,array['image/jpeg','image/png','image/webp']);
-create policy house_materials_select on storage.objects for select to authenticated using(bucket_id='house-materials' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.projects p where p.id::text=(storage.foldername(name))[2] and p.owner_id=(select auth.uid())));
-create policy house_materials_insert on storage.objects for insert to authenticated with check(bucket_id='house-materials' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.projects p where p.id::text=(storage.foldername(name))[2] and p.owner_id=(select auth.uid())));
-create policy house_materials_delete on storage.objects for delete to authenticated using(bucket_id='house-materials' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.projects p where p.id::text=(storage.foldername(name))[2] and p.owner_id=(select auth.uid())));
+create policy house_materials_select on storage.objects for select to authenticated using(bucket_id='house-materials' and (storage.foldername(objects.name))[1]=(select auth.uid())::text and exists(select 1 from public.projects p where p.id::text=(storage.foldername(objects.name))[2] and p.owner_id=(select auth.uid())));
+create policy house_materials_insert on storage.objects for insert to authenticated with check(bucket_id='house-materials' and (storage.foldername(objects.name))[1]=(select auth.uid())::text and exists(select 1 from public.projects p where p.id::text=(storage.foldername(objects.name))[2] and p.owner_id=(select auth.uid())));
+create policy house_materials_delete on storage.objects for delete to authenticated using(bucket_id='house-materials' and (storage.foldername(objects.name))[1]=(select auth.uid())::text and exists(select 1 from public.projects p where p.id::text=(storage.foldername(objects.name))[2] and p.owner_id=(select auth.uid())));
+
+-- Keep API grants limited even when Supabase default privileges grant ALL.
+revoke all on public.projects, public.tours, public.interpretation_jobs from anon, authenticated;
+grant select,insert,update on public.projects to authenticated;
+grant select,insert on public.tours to authenticated;
+grant select,insert,update on public.interpretation_jobs to authenticated;
